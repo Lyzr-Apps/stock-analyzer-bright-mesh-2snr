@@ -1,0 +1,44 @@
+{
+  "agent_name": "News & Sentiment Agent",
+  "agent_id": "6999829966df46343521c134",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "stock_analyses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "ticker": { "type": "string" },
+            "sentiment_score": { "type": "number" },
+            "sentiment_label": { "type": "string" },
+            "key_news": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "headline": { "type": "string" },
+                  "description": { "type": "string" }
+                },
+                "required": ["headline", "description"],
+                "additionalProperties": false
+              }
+            },
+            "analyst_actions": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "summary": { "type": "string" }
+          },
+          "required": ["ticker", "sentiment_score", "sentiment_label", "key_news", "analyst_actions", "summary"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["stock_analyses"],
+    "additionalProperties": false
+  }
+}

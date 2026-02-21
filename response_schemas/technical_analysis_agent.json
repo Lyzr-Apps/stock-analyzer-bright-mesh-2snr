@@ -1,0 +1,64 @@
+{
+  "agent_name": "Technical Analysis Agent",
+  "agent_id": "699982992654671e440992d2",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "stock_analyses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "ticker": { "type": "string" },
+            "current_price": { "type": "string" },
+            "price_change_pct": { "type": "string" },
+            "technical_signal": { "type": "string" },
+            "rsi": {
+              "type": "object",
+              "properties": {
+                "value": { "type": "string" },
+                "interpretation": { "type": "string" }
+              },
+              "required": ["value", "interpretation"],
+              "additionalProperties": false
+            },
+            "macd": {
+              "type": "object",
+              "properties": {
+                "signal": { "type": "string" },
+                "interpretation": { "type": "string" }
+              },
+              "required": ["signal", "interpretation"],
+              "additionalProperties": false
+            },
+            "moving_averages": {
+              "type": "object",
+              "properties": {
+                "sma_50": { "type": "string" },
+                "sma_200": { "type": "string" },
+                "cross_status": { "type": "string" }
+              },
+              "required": ["sma_50", "sma_200", "cross_status"],
+              "additionalProperties": false
+            },
+            "volume_analysis": { "type": "string" },
+            "support_level": { "type": "string" },
+            "resistance_level": { "type": "string" },
+            "chart_patterns": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "summary": { "type": "string" }
+          },
+          "required": ["ticker", "current_price", "price_change_pct", "technical_signal", "rsi", "macd", "moving_averages", "volume_analysis", "support_level", "resistance_level", "chart_patterns", "summary"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["stock_analyses"],
+    "additionalProperties": false
+  }
+}

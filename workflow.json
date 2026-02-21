@@ -1,0 +1,57 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Scheduled Trigger / Manual CTA",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Stock Analysis Manager",
+        "nodeCategory": "agent",
+        "agent_id": "699982ce734fd2b9b899426e"
+      },
+      {
+        "id": "news_agent",
+        "type": "Agent",
+        "label": "News & Sentiment Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6999829966df46343521c134"
+      },
+      {
+        "id": "technical_agent",
+        "type": "Agent",
+        "label": "Technical Analysis Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699982992654671e440992d2"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Email Report Delivered",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "manager_agent"
+      },
+      {
+        "source": "manager_agent",
+        "target": "news_agent"
+      },
+      {
+        "source": "manager_agent",
+        "target": "technical_agent"
+      },
+      {
+        "source": "manager_agent",
+        "target": "output_node"
+      }
+    ]
+  }
+}

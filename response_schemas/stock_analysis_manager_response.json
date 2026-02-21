@@ -1,0 +1,76 @@
+{
+  "agent_name": "Stock Analysis Manager",
+  "agent_id": "699982ce734fd2b9b899426e",
+  "description": "Coordinates sub-agents, aggregates news/sentiment and technical analysis into a single formatted email report, and sends via Gmail",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "report_summary": {
+      "date": "string",
+      "stocks_analyzed": "number",
+      "overall_market_sentiment": "string",
+      "delivery_status": "string",
+      "recipient_email": "string"
+    },
+    "stock_reports": [
+      {
+        "ticker": "string",
+        "company_name": "string",
+        "sentiment_score": "number",
+        "sentiment_label": "string",
+        "technical_signal": "string",
+        "current_price": "string",
+        "price_change_pct": "string",
+        "key_news": [
+          {
+            "headline": "string",
+            "description": "string"
+          }
+        ],
+        "rsi": "string",
+        "macd": "string",
+        "moving_averages": "string",
+        "support_level": "string",
+        "resistance_level": "string",
+        "actionable_highlights": [
+          "string"
+        ]
+      }
+    ]
+  },
+  "example_response": {
+    "report_summary": {
+      "date": "sample string",
+      "stocks_analyzed": 0,
+      "overall_market_sentiment": "sample string",
+      "delivery_status": "sample string",
+      "recipient_email": "sample string"
+    },
+    "stock_reports": [
+      {
+        "ticker": "sample string",
+        "company_name": "sample string",
+        "sentiment_score": 0,
+        "sentiment_label": "sample string",
+        "technical_signal": "sample string",
+        "current_price": "sample string",
+        "price_change_pct": "sample string",
+        "key_news": [
+          {
+            "headline": "sample string",
+            "description": "sample string"
+          }
+        ],
+        "rsi": "sample string",
+        "macd": "sample string",
+        "moving_averages": "sample string",
+        "support_level": "sample string",
+        "resistance_level": "sample string",
+        "actionable_highlights": [
+          "sample string"
+        ]
+      }
+    ]
+  }
+}

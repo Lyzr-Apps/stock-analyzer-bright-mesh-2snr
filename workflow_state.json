@@ -1,0 +1,33 @@
+{
+  "agents": {
+    "news_sentiment_agent": {
+      "agent_id": "6999829966df46343521c134",
+      "name": "News & Sentiment Agent",
+      "type": "sub-agent",
+      "provider": "perplexity",
+      "model": "sonar-pro"
+    },
+    "technical_analysis_agent": {
+      "agent_id": "699982992654671e440992d2",
+      "name": "Technical Analysis Agent",
+      "type": "sub-agent",
+      "provider": "perplexity",
+      "model": "sonar-pro"
+    },
+    "stock_analysis_manager": {
+      "agent_id": "699982ce734fd2b9b899426e",
+      "name": "Stock Analysis Manager",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "managed_agents": ["6999829966df46343521c134", "699982992654671e440992d2"],
+      "tools": ["GMAIL_SEND_EMAIL"]
+    }
+  },
+  "schedule": {
+    "schedule_id": "699982d4399dfadeac37e694",
+    "agent_id": "699982ce734fd2b9b899426e",
+    "cron_expression": "0 7 * * *",
+    "timezone": "America/New_York"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "agent_name": "Stock Analysis Manager",
+  "agent_id": "699982ce734fd2b9b899426e",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "report_summary": {
+        "type": "object",
+        "properties": {
+          "date": { "type": "string" },
+          "stocks_analyzed": { "type": "number" },
+          "overall_market_sentiment": { "type": "string" },
+          "delivery_status": { "type": "string" },
+          "recipient_email": { "type": "string" }
+        },
+        "required": ["date", "stocks_analyzed", "overall_market_sentiment", "delivery_status", "recipient_email"],
+        "additionalProperties": false
+      },
+      "stock_reports": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "ticker": { "type": "string" },
+            "company_name": { "type": "string" },
+            "sentiment_score": { "type": "number" },
+            "sentiment_label": { "type": "string" },
+            "technical_signal": { "type": "string" },
+            "current_price": { "type": "string" },
+            "price_change_pct": { "type": "string" },
+            "key_news": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "headline": { "type": "string" },
+                  "description": { "type": "string" }
+                },
+                "required": ["headline", "description"],
+                "additionalProperties": false
+              }
+            },
+            "rsi": { "type": "string" },
+            "macd": { "type": "string" },
+            "moving_averages": { "type": "string" },
+            "support_level": { "type": "string" },
+            "resistance_level": { "type": "string" },
+            "actionable_highlights": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          },
+          "required": ["ticker", "company_name", "sentiment_score", "sentiment_label", "technical_signal", "current_price", "price_change_pct", "key_news", "rsi", "macd", "moving_averages", "support_level", "resistance_level", "actionable_highlights"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["report_summary", "stock_reports"],
+    "additionalProperties": false
+  }
+}
